@@ -1,0 +1,482 @@
+/* ===== ТЕМЩИК — стили (тёмный неон, мобильный телефон) ===== */
+
+:root {
+  --bg: #0a0b10;
+  --phone-bg: #11131b;
+  --panel: #181b26;
+  --panel-2: #1f2331;
+  --line: #2a2f40;
+  --text: #eef1f7;
+  --muted: #8b92a7;
+  --accent: #ffd60a;      /* "золото" темщика */
+  --accent-2: #00e5a0;    /* неон-мята (деньги/успех) */
+  --danger: #ff4d5e;
+  --warn: #ff9f0a;
+  --info: #4d9fff;
+  --energy: #ffd60a;
+  --rep-pos: #00e5a0;
+  --rep-neg: #ff4d5e;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #1a1d2e 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #161a2b 0%, transparent 55%),
+    var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ===== Каркас телефона ===== */
+.phone {
+  position: relative;
+  width: min(430px, 100vw);
+  height: min(900px, 100vh);
+  background: var(--phone-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+@media (min-width: 480px) {
+  .phone { border-radius: 38px; border: 8px solid #05060a; height: min(880px, 96vh); }
+}
+
+/* ===== Статус-бар ===== */
+.statusbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.statusbar__title { font-family: 'Russo One', sans-serif; color: var(--accent); letter-spacing: 1px; }
+
+/* ===== HUD (ресурсы) ===== */
+.hud {
+  flex: 0 0 auto;
+  padding: 6px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,214,10,.04), transparent);
+}
+.hud__row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.hud__money {
+  font-family: 'Russo One', sans-serif;
+  font-size: 26px;
+  color: var(--accent-2);
+  text-shadow: 0 0 18px rgba(0,229,160,.25);
+}
+.hud__stage {
+  font-size: 12px; font-weight: 700;
+  background: var(--panel-2); border: 1px solid var(--line);
+  padding: 5px 11px; border-radius: 999px; color: var(--accent);
+}
+.hud__bars { display: flex; gap: 12px; }
+.bar { display: flex; align-items: center; gap: 7px; flex: 1; }
+.bar__icon { font-size: 14px; }
+.bar__track { flex: 1; height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+.bar__fill { height: 100%; width: 100%; border-radius: 999px; transition: width .35s ease; }
+.bar--energy .bar__fill { background: linear-gradient(90deg, #ffb800, var(--energy)); }
+.bar--rep .bar__fill { background: linear-gradient(90deg, #00b37e, var(--rep-pos)); }
+.bar__val { font-size: 12px; font-weight: 700; min-width: 34px; text-align: right; color: var(--muted); }
+.hud__day { margin-top: 8px; font-size: 11px; color: var(--muted); text-align: right; }
+
+/* ===== Экран ===== */
+.screen {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.screen::-webkit-scrollbar { width: 0; }
+
+.screen__title { font-family: 'Russo One', sans-serif; font-size: 20px; margin-bottom: 4px; }
+.screen__sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+/* ===== Карточки ===== */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card--tap { cursor: pointer; transition: transform .12s ease, border-color .2s; }
+.card--tap:active { transform: scale(.98); }
+.card--tap:hover { border-color: #3a4256; }
+
+.list-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .2s, background .2s;
+}
+.list-item:active { transform: scale(.98); }
+.list-item:hover { border-color: #3a4256; background: var(--panel-2); }
+.list-item--locked { opacity: .5; cursor: not-allowed; }
+.list-item--locked:active { transform: none; }
+
+.li__icon {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
+  background: var(--panel-2); display: grid; place-items: center; font-size: 22px;
+}
+.li__body { flex: 1 1 auto; min-width: 0; }
+.li__title { font-weight: 700; font-size: 15px; }
+.li__meta { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; gap: 10px; flex-wrap: wrap; }
+.li__right { flex: 0 0 auto; text-align: right; }
+.li__pay { font-weight: 800; color: var(--accent-2); font-size: 14px; }
+.li__tag { font-size: 10px; padding: 2px 7px; border-radius: 999px; display: inline-block; margin-top: 4px; font-weight: 700; }
+.tag--low { background: rgba(0,229,160,.12); color: var(--accent-2); }
+.tag--mid { background: rgba(255,159,10,.14); color: var(--warn); }
+.tag--high { background: rgba(255,77,94,.14); color: var(--danger); }
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  padding: 15px 18px;
+  border: none; border-radius: 14px;
+  font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 800;
+  color: #07110d; background: var(--accent-2);
+  cursor: pointer; transition: transform .1s ease, filter .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn:hover { filter: brightness(1.06); }
+.btn:disabled { opacity: .4; cursor: not-allowed; filter: none; transform: none; }
+.btn--gold { background: var(--accent); color: #1a1400; }
+.btn--ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--sm { padding: 10px 14px; font-size: 14px; width: auto; }
+
+.btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+/* ===== Поля / создание персонажа ===== */
+.field { margin-bottom: 16px; }
+.field__label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: block; }
+.input {
+  width: 100%; padding: 14px; font-size: 16px; font-family: inherit;
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 12px; color: var(--text);
+}
+.input:focus { outline: none; border-color: var(--accent); }
+
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 10px 14px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text); cursor: pointer;
+  transition: all .15s;
+}
+.chip--active { background: var(--accent); color: #1a1400; border-color: var(--accent); }
+
+/* распределение очков характеристик */
+.statline { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.statline__name { flex: 1; font-weight: 600; }
+.statline__name small { color: var(--muted); font-weight: 400; display: block; font-size: 11px; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper button {
+  width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text); font-size: 20px; font-weight: 700; cursor: pointer;
+}
+.stepper button:active { transform: scale(.92); }
+.stepper__val { min-width: 28px; text-align: center; font-weight: 800; font-size: 16px; }
+.points-left { text-align: center; font-size: 14px; color: var(--accent); font-weight: 700; margin: 14px 0; }
+
+/* ===== Статы (экран Я) ===== */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.stat-box__icon { font-size: 20px; }
+.stat-box__val { font-family: 'Russo One', sans-serif; font-size: 22px; margin-top: 4px; }
+.stat-box__name { font-size: 12px; color: var(--muted); }
+
+/* ===== Чат NPC ===== */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 80%; padding: 11px 14px; border-radius: 16px; font-size: 14px; line-height: 1.4; }
+.bubble--them { align-self: flex-start; background: var(--panel-2); border-bottom-left-radius: 4px; }
+.bubble--me { align-self: flex-end; background: var(--accent-2); color: #07110d; border-bottom-right-radius: 4px; font-weight: 600; }
+.chat__name { font-size: 11px; color: var(--muted); margin: 8px 0 2px 4px; }
+
+/* ===== Модалки / события ===== */
+.modal-layer {
+  position: absolute; inset: 0; z-index: 50;
+  background: rgba(5,6,10,.72); backdrop-filter: blur(4px);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 16px;
+}
+.modal {
+  width: 100%; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 22px; padding: 20px;
+  animation: slideUp .3s cubic-bezier(.2,.9,.3,1.2);
+  max-height: 88%; overflow-y: auto;
+}
+@keyframes slideUp { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal__icon { font-size: 42px; text-align: center; margin-bottom: 8px; }
+.modal__title { font-family: 'Russo One', sans-serif; font-size: 20px; text-align: center; margin-bottom: 8px; }
+.modal__text { font-size: 15px; color: #cdd2df; line-height: 1.5; text-align: center; margin-bottom: 18px; white-space: pre-line; }
+.modal__choices { display: flex; flex-direction: column; gap: 10px; }
+
+/* ===== Тосты ===== */
+.toast-layer {
+  position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+  z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center;
+  pointer-events: none; width: min(400px, 92vw);
+}
+.toast {
+  background: var(--panel-2); border: 1px solid var(--line);
+  padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  box-shadow: var(--shadow);
+  animation: toastIn .3s ease, toastOut .3s ease 2.2s forwards;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast--good { border-color: var(--accent-2); color: var(--accent-2); }
+.toast--bad { border-color: var(--danger); color: var(--danger); }
+.toast--info { border-color: var(--info); color: var(--info); }
+@keyframes toastIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes toastOut { to { transform: translateY(-20px); opacity: 0; } }
+
+/* ===== Уведомления (дом) ===== */
+.notif {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer;
+  transition: transform .12s, border-color .2s;
+}
+.notif:active { transform: scale(.98); }
+.notif__icon { font-size: 22px; }
+.notif__body { flex: 1; }
+.notif__title { font-weight: 700; font-size: 14px; }
+.notif__text { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ===== Прогресс этапа ===== */
+.stage-card { background: linear-gradient(135deg, var(--panel-2), var(--panel)); border:1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.stage-card__top { display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.stage-card__name { font-family:'Russo One',sans-serif; font-size: 18px; color: var(--accent); }
+.stage-card__income { font-size: 12px; color: var(--muted); }
+.progress { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; }
+.progress__fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .5s; }
+.req { font-size: 12px; color: var(--muted); margin-top: 8px; display:flex; gap: 8px; }
+.req--done { color: var(--accent-2); }
+
+/* ===== Цели дня ===== */
+.goal { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.goal:last-child { border-bottom: none; }
+.goal__check { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); display: grid; place-items: center; flex: 0 0 auto; }
+.goal--done .goal__check { background: var(--accent-2); border-color: var(--accent-2); color: #07110d; font-weight: 900; }
+.goal--done .goal__text { color: var(--muted); text-decoration: line-through; }
+
+/* ===== Утилиты ===== */
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.mt { margin-top: 14px; }
+.mt-lg { margin-top: 24px; }
+.hidden { display: none !important; }
+.section-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 18px 0 10px; }
+.row-split { display: flex; justify-content: space-between; align-items: center; }
+.pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-weight: 700; }
+
+/* ===== Tabbar ===== */
+.tabbar {
+  flex: 0 0 auto; display: flex; border-top: 1px solid var(--line); background: var(--phone-bg);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  flex: 1; padding: 10px 4px 12px; background: none; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-family: inherit; font-size: 10px; font-weight: 600; color: var(--muted);
+  transition: color .2s;
+}
+.tab span { font-size: 20px; filter: grayscale(.4); transition: filter .2s, transform .15s; }
+.tab--active { color: var(--accent); }
+.tab--active span { filter: grayscale(0); transform: translateY(-2px); }
+
+/* ===== Стартовый экран ===== */
+.splash { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; gap: 8px; }
+.splash__logo { font-family: 'Russo One', sans-serif; font-size: 46px; color: var(--accent); text-shadow: 0 0 40px rgba(255,214,10,.3); letter-spacing: 2px; }
+.splash__slogan { font-size: 15px; color: var(--muted); margin-bottom: 30px; }
+.splash__art { font-size: 80px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* числовая анимация */
+@keyframes pop { 0%{transform:scale(1)} 40%{transform:scale(1.15)} 100%{transform:scale(1)} }
+.pop { animation: pop .4s ease; }
+
+/* ============================================================
+   ВИЗУАЛЬНАЯ СЦЕНА: КОМНАТА + ПЕРСОНАЖ + БЕСПОРЯДОК
+   ============================================================ */
+.room {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 -30px 50px rgba(0,0,0,.35);
+  --wall: #3b3b46;
+  --floor: #57463a;
+  --skin: #f3c9a0;
+  --shirt: #c94f4f;
+  transition: filter .8s ease;
+}
+/* уровни жилья */
+.room--tier1 { --wall:#3b3b46; --floor:#5a4a3c; --shirt:#9a5a5a; }
+.room--tier2 { --wall:#3a4a5a; --floor:#6b5440; --shirt:#4f7fc9; }
+.room--tier3 { --wall:#3a5a4a; --floor:#7a6048; --shirt:#4fb38a; }
+.room--tier4 { --wall:#2a2438; --floor:#4a3a28;  --shirt:#ffd60a;
+  box-shadow: inset 0 -30px 50px rgba(0,0,0,.5), inset 0 0 60px rgba(255,214,10,.12); }
+
+/* стена и пол */
+.room__wall { position:absolute; inset:0 0 38% 0; background:
+  linear-gradient(180deg, color-mix(in srgb, var(--wall) 80%, #fff 6%), var(--wall)); }
+.room__floor { position:absolute; inset:62% 0 0 0; background:
+  linear-gradient(180deg, color-mix(in srgb, var(--floor) 85%, #000 10%), var(--floor));
+  border-top:2px solid rgba(0,0,0,.25); }
+.room__floor::after { content:''; position:absolute; inset:0;
+  background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 38px);
+  opacity:.5; }
+
+/* окно */
+.room__window {
+  position:absolute; top:16px; left:14px; width:78px; height:62px;
+  border-radius:6px; border:3px solid rgba(0,0,0,.3); overflow:hidden;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--wall) 70%, #fff 12%);
+}
+.room__sky { position:absolute; inset:0; background:linear-gradient(180deg,#8fd3ff,#cfeeff); transition: background .8s; }
+.room__sun { position:absolute; top:8px; right:10px; width:18px; height:18px; border-radius:50%;
+  background:#ffe680; box-shadow:0 0 14px #ffe680; transition: all .8s; }
+.room__window::after { content:''; position:absolute; inset:0;
+  background: linear-gradient(transparent 48%, rgba(0,0,0,.3) 48% 52%, transparent 52%),
+              linear-gradient(90deg, transparent 48%, rgba(0,0,0,.3) 48% 52%, transparent 52%); }
+
+/* ночь */
+.room--night { filter: brightness(.55) saturate(.7); }
+.room--night .room__sky { background:linear-gradient(180deg,#0b1030,#1a2050); }
+.room--night .room__sun { background:#eef; box-shadow:0 0 12px #cdd; top:8px; right:46px; transform:scale(.8); }
+
+/* декор на стене */
+.room__poster { position:absolute; top:18px; right:18px; width:42px; height:52px; border-radius:4px;
+  background:linear-gradient(135deg,#666,#444); border:2px solid rgba(0,0,0,.3);
+  box-shadow:2px 3px 6px rgba(0,0,0,.3); }
+.room__poster::after { content:'🔥'; position:absolute; inset:0; display:grid; place-items:center; font-size:20px; opacity:.8; }
+.room__art { position:absolute; top:14px; right:16px; font-size:34px; filter:drop-shadow(2px 3px 4px rgba(0,0,0,.4)); }
+.room__shelf { position:absolute; top:20px; right:64px; display:flex; gap:4px; font-size:15px;
+  padding-bottom:3px; border-bottom:3px solid rgba(0,0,0,.3); }
+
+/* мебель: кровать */
+.furn { position:absolute; }
+.furn--bed { right:8px; bottom:6px; width:120px; height:46px; border-radius:8px;
+  background:linear-gradient(180deg,#6a7080,#4a505e); border:2px solid rgba(0,0,0,.25);
+  box-shadow:0 6px 12px rgba(0,0,0,.35); }
+.furn--bed-t1 { background:linear-gradient(180deg,#7a6a5a,#5a4a3a); }
+.furn--bed-t4 { background:linear-gradient(180deg,#3a3050,#241c38); box-shadow:0 6px 16px rgba(255,214,10,.15); }
+.furn__pillow { position:absolute; left:8px; top:-6px; width:34px; height:20px; border-radius:6px;
+  background:#e8e8ee; box-shadow:0 2px 4px rgba(0,0,0,.3); transform:rotate(-4deg); }
+
+/* лампочка / лампа */
+.furn--bulb { left:30px; top:0; width:6px; height:26px; background:rgba(0,0,0,.4); }
+.furn--bulb::after { content:''; position:absolute; bottom:-9px; left:-6px; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 40% 35%, #fff6c0, #ffd84d);
+  box-shadow:0 0 22px 6px rgba(255,216,77,.45); animation:flicker 5s ease-in-out infinite; }
+@keyframes flicker { 0%,100%{opacity:1} 47%{opacity:.85} 50%{opacity:.55} 53%{opacity:.9} }
+.furn--lamp { left:14px; bottom:48px; font-size:26px; filter:drop-shadow(0 0 14px rgba(255,216,77,.5)); }
+.furn--plant { left:12px; bottom:6px; font-size:30px; animation:sway 4s ease-in-out infinite; transform-origin:bottom; }
+.furn--gold { left:50%; bottom:8px; font-size:24px; animation:idleBob 3s ease-in-out infinite; }
+@keyframes sway { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+
+/* беспорядок: вещи на полу */
+.clutter { position:absolute; bottom:14%; width:26px; height:16px; border-radius:8px; z-index:4;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)); animation:clutterWobble 3.5s ease-in-out infinite; }
+@keyframes clutterWobble { 0%,100%{transform:translateY(0) rotate(var(--r,0))} 50%{transform:translateY(-1px)} }
+.clutter--sock  { background:linear-gradient(135deg,#d7d2c4,#a8a294); height:12px; width:22px; }
+.clutter--shirt { background:linear-gradient(135deg,#7aa0c8,#4f6f9a); width:30px; height:18px; border-radius:6px; }
+.clutter--shirt::after { content:''; position:absolute; left:-5px; top:4px; width:10px; height:9px; background:inherit; border-radius:4px; }
+.clutter--can   { background:linear-gradient(180deg,#cfd6dd,#8b939c); width:12px; height:20px; border-radius:3px; }
+.clutter--can::before { content:''; position:absolute; inset:6px 2px auto 2px; height:6px; background:rgba(255,214,10,.7); }
+
+/* пылинки */
+.dust { position:absolute; bottom:38%; width:3px; height:3px; border-radius:50%;
+  background:rgba(255,255,255,.35); animation:floatDust 7s linear infinite; }
+@keyframes floatDust {
+  0%{transform:translateY(0) translateX(0); opacity:0}
+  15%{opacity:.6} 85%{opacity:.4}
+  100%{transform:translateY(-90px) translateX(12px); opacity:0}
+}
+
+/* ===== ПЕРСОНАЖ (CSS-фигура) ===== */
+.char { position:absolute; left:34%; bottom:8px; width:64px; height:104px;
+  transform:translateX(-50%); transform-origin:bottom center;
+  animation:idleBob 3.6s ease-in-out infinite; z-index:5; }
+.char__shadow { position:absolute; bottom:-2px; left:50%; transform:translateX(-50%);
+  width:54px; height:12px; border-radius:50%; background:rgba(0,0,0,.35); filter:blur(2px);
+  animation:shadowPulse 3.6s ease-in-out infinite; }
+.char__body { position:absolute; bottom:0; left:0; right:0; }
+
+/* голова: аватар-эмодзи, обрезанный до лица в круге */
+.char__head { width:46px; height:46px; margin:0 auto; border-radius:50%;
+  background:var(--skin); overflow:hidden; position:relative; z-index:3;
+  border:2px solid rgba(0,0,0,.15); box-shadow:0 2px 4px rgba(0,0,0,.25);
+  display:flex; justify-content:center; align-items:flex-start;
+  animation:headTilt 4.2s ease-in-out infinite; transform-origin:bottom center; }
+.char__head span { font-size:50px; line-height:1; margin-top:-3px; user-select:none; }
+/* торс (футболка) */
+.char__torso { width:50px; height:42px; margin:-8px auto 0; position:relative; z-index:2;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--shirt) 88%, #fff 10%), var(--shirt));
+  border-radius:18px 18px 10px 10px; box-shadow:inset 0 -6px 10px rgba(0,0,0,.2);
+  animation:breathe 3.6s ease-in-out infinite; transform-origin:bottom center; }
+.char__torso::before, .char__torso::after { content:''; position:absolute; top:4px; width:13px; height:30px;
+  background:var(--shirt); border-radius:8px; box-shadow:inset 0 -4px 6px rgba(0,0,0,.18); }
+.char__torso::before { left:-9px; transform:rotate(8deg); }
+.char__torso::after  { right:-9px; transform:rotate(-8deg); }
+/* ноги */
+.char__legs { display:flex; justify-content:center; gap:6px; margin-top:-2px; }
+.char__legs i { width:14px; height:22px; background:#2f3340; border-radius:6px 6px 4px 4px; }
+
+/* анимации персонажа */
+@keyframes idleBob   { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-4px)} }
+@keyframes breathe   { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.05)} }
+@keyframes headTilt  { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+@keyframes shadowPulse { 0%,100%{transform:translateX(-50%) scale(1); opacity:.35} 50%{transform:translateX(-50%) scale(.88); opacity:.25} }
+
+/* сон: персонаж ложится на кровать */
+.char--sleep { animation:none; left:auto; right:30px; bottom:18px; transform:rotate(-78deg) scale(.95); transition:all .7s ease; }
+.char--sleep .char__head { animation:none; }
+.char--sleep .char__torso { animation:none; }
+.char__zzz { position:absolute; top:-10px; right:-6px; font-size:14px; font-weight:800; color:#9fd; opacity:0; }
+.char--sleep .char__zzz { animation:zzz 1.4s ease-in-out infinite; }
+.char__zzz span { font-size:11px; }
+.char__zzz span:last-child { font-size:9px; }
+@keyframes zzz { 0%{opacity:0; transform:translateY(0) scale(.7)} 40%{opacity:1} 100%{opacity:0; transform:translateY(-16px) scale(1.1)} }
+
+/* табличка локации */
+.room__label { position:absolute; left:8px; bottom:8px; z-index:7; font-size:10px; font-weight:700;
+  color:#fff; background:rgba(0,0,0,.55); padding:3px 8px; border-radius:999px; backdrop-filter:blur(2px); }
+
+/* контейнер 3D-персонажа (canvas Three.js) */
+.stage3d { position:absolute; inset:0; z-index:5; pointer-events:none; }
+.stage3d canvas { width:100% !important; height:100% !important; display:block; }
+
+/* Zzz для 3D-режима сна */
+.char__zzz--3d { position:absolute; left:46%; top:46%; z-index:6; font-size:16px; font-weight:800; color:#9fd; opacity:0; pointer-events:none; }
+.char__zzz--3d.zzz--active { animation:zzz 1.4s ease-in-out infinite; }
+
+/* кнопка уборки */
+.room__clean { position:absolute; right:8px; top:8px; }
+

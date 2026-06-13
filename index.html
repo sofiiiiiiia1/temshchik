@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ТЕМЩИК — С нуля до вершины</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0a0b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+</head>
+<body>
+  <!-- Каркас "телефона" -->
+  <div class="phone" id="phone">
+    <!-- Статус-бар телефона -->
+    <header class="statusbar">
+      <span class="statusbar__time" id="sbTime">9:41</span>
+      <span class="statusbar__title">ТЕМЩИК</span>
+      <span class="statusbar__icons">▮▮▮ 100%</span>
+    </header>
+
+    <!-- Шапка с ресурсами игрока -->
+    <section class="hud" id="hud" hidden>
+      <div class="hud__row">
+        <div class="hud__money" id="hudMoney">0 ₽</div>
+        <div class="hud__stage" id="hudStage">Новичок</div>
+      </div>
+      <div class="hud__bars">
+        <div class="bar bar--energy" title="Энергия">
+          <span class="bar__icon">⚡</span>
+          <div class="bar__track"><div class="bar__fill" id="energyFill"></div></div>
+          <span class="bar__val" id="energyVal">100</span>
+        </div>
+        <div class="bar bar--rep" title="Репутация">
+          <span class="bar__icon">⭐</span>
+          <div class="bar__track"><div class="bar__fill" id="repFill"></div></div>
+          <span class="bar__val" id="repVal">0</span>
+        </div>
+      </div>
+      <div class="hud__day" id="hudDay">День 1</div>
+    </section>
+
+    <!-- Основной экран (рендерится из JS) -->
+    <main class="screen" id="screen"></main>
+
+    <!-- Нижняя навигация -->
+    <nav class="tabbar" id="tabbar" hidden>
+      <button class="tab" data-tab="home"><span>🏠</span>Дом</button>
+      <button class="tab" data-tab="work"><span>🛠️</span>Работа</button>
+      <button class="tab" data-tab="themes"><span>🔥</span>Темы</button>
+      <button class="tab" data-tab="business"><span>🏢</span>Бизнес</button>
+      <button class="tab" data-tab="people"><span>👥</span>Связи</button>
+      <button class="tab" data-tab="me"><span>🧑</span>Я</button>
+    </nav>
+  </div>
+
+  <!-- Слой всплывающих окон / событий -->
+  <div class="modal-layer" id="modalLayer" hidden></div>
+
+  <!-- Слой тостов (уведомления +деньги, +репутация) -->
+  <div class="toast-layer" id="toastLayer"></div>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    // регистрация service worker (PWA-офлайн); в Capacitor ассеты локальны
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

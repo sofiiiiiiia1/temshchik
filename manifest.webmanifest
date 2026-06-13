@@ -1,0 +1,17 @@
+{
+  "name": "ТЕМЩИК — С нуля до вершины",
+  "short_name": "ТЕМЩИК",
+  "description": "Мобильный симулятор жизни и экономическая стратегия в мемном СНГ-стиле. С нуля до вершины.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0b10",
+  "theme_color": "#0a0b10",
+  "categories": ["games", "simulation", "strategy"],
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
